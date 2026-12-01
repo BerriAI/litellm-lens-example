@@ -6,7 +6,7 @@ Send OpenAI Agents SDK traces to [LiteLLM Lens](https://docs.litellm.ai/docs/pro
 
 ## Prerequisites
 
-You need [Lens](https://github.com/BerriAI/lens/blob/main/deploy/lens/README.md), either standalone with ClickHouse or connected to LiteLLM. Open **Traces** and choose **Set up tracing** if the setup panel is not already open. Then create a tracing key, and copy the **Traces endpoint**. Keep provider credentials separate from that telemetry key. The examples support direct OpenAI calls or calls through an existing LiteLLM gateway
+You need [Lens](https://github.com/BerriAI/lens/blob/main/deploy/lens/README.md), either standalone with ClickHouse or connected to LiteLLM. In **Agents > Connect agent**, [get a tracing key and copy the trace endpoint](https://docs.litellm.ai/docs/proxy/lens/first-trace#connect-your-agent). Keep provider credentials separate from that telemetry key. The examples support direct OpenAI calls or calls through an existing LiteLLM gateway
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/). It uses the checked-in Python version and resolves each example’s dependencies from its uv workspace.
 
@@ -31,7 +31,7 @@ For gateway calls, use [.env.example](.env.example) instead and set the three `L
 | `OPENAI_BASE_URL` | Optional OpenAI-compatible provider base URL, including `/v1` when required by that provider |
 | `LITELLM_GATEWAY_URL` | Your gateway’s base URL without a trailing slash or `/v1`, for example `http://localhost:4002` |
 | `LITELLM_API_KEY` | Your LiteLLM model key |
-| `LENS_URL` | Copy **Traces endpoint** from Lens tracing setup and remove the final `/v1/traces`. Keep `/lens-ingest` if present. For example, `http://localhost:4318` or `https://gateway.example/lens-ingest` |
+| `LENS_URL` | Copy `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` from the setup instructions and remove the final `/v1/traces`. Keep `/lens-ingest` if present. For example, `http://localhost:4318` or `https://gateway.example/lens-ingest` |
 | `LENS_TRACING_KEY` | The dedicated tracing key from Lens tracing setup |
 | `LITELLM_MODEL` | A model alias configured on your LiteLLM gateway |
 
