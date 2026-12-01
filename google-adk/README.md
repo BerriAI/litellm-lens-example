@@ -1,10 +1,12 @@
 # Google ADK
 
+For optional help from your coding agent, use [Set it up for me](https://github.com/BerriAI/lens/blob/main/docs/setup-with-agent.md#connect-an-agent-to-lens-already-running). It preserves your model connection and verifies a real trace after setup
+
 Send Google ADK traces to [LiteLLM Lens](https://docs.litellm.ai/docs/proxy/lens) using the runnable examples in this repository.
 
 ## Prerequisites
 
-You need [Lens installed alongside LiteLLM](https://docs.litellm.ai/docs/proxy/lens/deployment#configure-an-existing-proxy), a key with model access, and a configured model alias. The swarm example needs a model that supports tool calls. In **Lens > Traces > Set up tracing**, click **Generate tracing key** and copy the **Traces endpoint** under **Connection details**. Ask your administrator for these if you cannot create a tracing key.
+You need [Lens installed alongside LiteLLM](https://docs.litellm.ai/docs/proxy/lens/deployment#configure-an-existing-proxy), a key with model access, and a configured model alias. The swarm example needs a model that supports tool calls. In **Agents > Connect agent**, [get a tracing key and copy the trace endpoint](https://docs.litellm.ai/docs/proxy/lens/first-trace#connect-your-agent). Ask your administrator for these if you cannot create a tracing key.
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/). It uses the checked-in Python version and resolves each example’s dependencies from its uv workspace.
 
@@ -24,7 +26,7 @@ If you already cloned the repository, run the remaining commands from `google-ad
 | --- | --- |
 | `LITELLM_GATEWAY_URL` | Your gateway’s base URL without a trailing slash or `/v1`, for example `http://localhost:4002` |
 | `LITELLM_API_KEY` | Your LiteLLM model key |
-| `LENS_URL` | Copy **Traces endpoint** from Lens tracing setup and remove the final `/v1/traces`. Keep `/lens-ingest` if present. For example, `http://localhost:4318` or `https://gateway.example/lens-ingest` |
+| `LENS_URL` | Copy `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` from the setup instructions and remove the final `/v1/traces`. Keep `/lens-ingest` if present. For example, `http://localhost:4318` or `https://gateway.example/lens-ingest` |
 | `LENS_TRACING_KEY` | The dedicated tracing key from Lens tracing setup |
 | `LITELLM_MODEL` | A model alias configured on your gateway |
 
